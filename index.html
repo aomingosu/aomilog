@@ -1,82 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-    <head>
-        <link rel="icon" href="img/favicon.ico" type="image/x-icon">
-        <!-- OGP -->
-        <meta property="og:title" content="Aomilog | Webデザイン､デザイン､漫画､イラスト ポートフォリオ" />
-        <meta property="og:description" content="青み(@basasi_1)のポートフォリオサイトです。" />
-        <meta property="og:image" content="https://aomingosu.github.io/aomilog/img/kyouyuu.jpg" />
-        <meta property="og:url" content="https://aomingosu.github.io/aomilog/" />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Aomilog" />
-        <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-DCD5KLX3FY"></script>
-        <script>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-        
-          gtag('config', 'G-DCD5KLX3FY');
-        </script>
-        </head>
-<div id="head-placeholder"></div>
-
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f4ee">
+<meta name="description" content="青みのポートフォリオ。グラフィックデザイン、3DCG、Web、イラスト、漫画、ゲームコミュニティでの制作活動。">
+<title>Aom(i) log — 青みの制作記録</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Lilita+One&amp;family=Zen+Maru+Gothic:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="aomilog-renew.css">
+<script src="works.js" defer></script>
+<script src="app.js" defer></script>
+</head>
 <body>
-    <div id="nav-placeholder"></div>
-<article>
-    <h2>Gallery</h2>
-    <!-- 画像ギャラリー -->
-    <div class="gallery">
-        <div class="image">
-            <a href="detail_3DCG.html" >
-                <img src="img/3.jpg" alt="作品1">
-                <div class="overlay-text">3DCG</div>
-            </a>
-        </div>
-        <div class="image">
-            <a href="detail_Design.html" >
-                <img src="img/1.1.jpg" alt="作品3">
-                <div class="overlay-text">デザイン</div>
-            </a>
-        </div>
-
-        <div class="image">
-            <a href="detail_WebDesign.html" >
-                <img src="img/2.jpg" alt="作品3">
-                <div class="overlay-text">Webデザイン</div>
-            </a>
-        </div>
-
-        <div class="image">
-            <a href="detail_Comic.html" >
-                <img src="img/4.jpg" alt="作品2">
-                <div class="overlay-text">漫画</div>
-            </a>
-        </div>
-
-        <div class="image">
-            <a href="detail_Illustration.html" >
-                <img src="img/Illustration/5.png" alt="作品2">
-                <div class="overlay-text">イラスト ・ その他活動</div>
-            </a>
-        </div>
-
-        <div class="image">
-            <a href="contact.html" >
-                <img src="img/Gallery/samune.png" alt="作品2">
-            </a>
-        </div>
-    </div>
-</article>
-
-<footer>
-    <nav class="footer-nav">
-        <a href="index.html">Gallery</a>
-    <a href="https://x.com/basasi_1" target="_blank">X(@basasi_1)</a>
-    <a href="https://mcaomingosu.booth.pm/" target="_blank">SHOP</a>
-    </nav>
-</footer>
-
-      <script defer src="script.js"></script>
+<header class="header" id="top">
+ <div class="header-inner">
+  <a class="wordmark" href="#top" aria-label="Aom(i) log トップ"><img class="brand-avatar" src="assets/avatar.webp" alt="">Aom<span>(i)</span><span class="wordmark-tail"> log</span> </a>
+  <nav aria-label="メインナビゲーション" class="nav">
+   <a href="#works">Works</a><a href="#comics" data-show-comics>Comics</a><a href="#journal">Journal</a><a href="#about">About</a><a href="#price">Price</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="socials"><a href="https://x.com/basasi_1" target="_blank" rel="noopener noreferrer" class="follow-link" aria-label="Xで青みをフォロー">X でフォロー <span aria-hidden="true">↗</span></a><a href="https://mcaomingosu.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH</a></div>
+  <button class="menu-button" aria-expanded="false" aria-controls="mobile-nav" aria-label="メニューを開く"><span></span><span></span></button>
+ </div>
+ <nav class="mobile-nav" id="mobile-nav" hidden><a href="#works">Works</a><a href="#comics" data-show-comics>Comics</a><a href="#journal">Journal</a><a href="#about">About</a><a href="#price">Price</a><a href="#contact">Contact</a><a href="https://x.com/basasi_1" target="_blank" rel="noopener noreferrer">Xでフォロー ↗</a><a href="https://mcaomingosu.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH</a></nav>
+</header>
+<main>
+ <section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero-copy">
+   <p class="eyebrow"><span class="mini-square"></span> AOMI / PORTFOLIO</p>
+   <h1 id="hero-title">好きなものを、<br><em>かたちに。</em></h1>
+   <p class="hero-description">ゲームとものづくりが好きなデザイナー。</p>
+   <div class="hero-links"><a class="button primary" href="#works">作品を見る</a><a class="text-link" href="https://x.com/basasi_1" target="_blank" rel="noopener noreferrer">Xでフォロー ↗</a></div>
+  </div>
+  <div class="hero-visual kuryu-kv">
+   <button type="button" class="hero-photo" data-work="kuryu" aria-label="九龍 #19の名札デザインを見る"><img src="assets/kuryu-design.webp" alt="九龍 #19の名札デザイン"></button>
+   <button class="hero-inset" type="button" data-work="kuryu" aria-label="九龍の名札の写真と制作詳細"><img src="assets/kuryu-photo.webp" alt="印刷された九龍 #19の名札"></button>
+   <div class="hero-feature-meta"><div><strong>九龍 #19</strong><span>GRAPHIC DESIGN / 3DCG</span><span class="feature-credit">Photo by ほろ</span></div></div>
+   <span class="sparkle" aria-hidden="true">✱</span>
+  </div>
+ </section>
+ <div class="discipline-strip"><div class="wrap discipline-inner"><span>DESIGN</span><span class="strip-star">✱</span><span>3DCG &amp; VR</span><span class="strip-star">✱</span><span>ILLUSTRATION</span><span class="strip-star">✱</span><span>WEB</span><span class="strip-star">✱</span><span>COMIC</span></div></div>
+ <section class="works wrap" id="works" aria-labelledby="works-title">
+  <div class="section-heading"><h2 id="works-title">Works<span>.</span></h2></div>
+  <div class="toolbar"><div class="filters" aria-label="作品カテゴリ" role="group">
+   <button class="filter active" data-filter="all" aria-pressed="true">すべて</button><button class="filter" data-filter="graphic" aria-pressed="false">デザイン</button><button class="filter" data-filter="3d" aria-pressed="false">3DCG・VR</button><button class="filter" data-filter="illustration" aria-pressed="false">イラスト</button><button class="filter" data-filter="web" aria-pressed="false">Web</button><button class="filter" data-filter="comic" aria-pressed="false">漫画</button><button class="filter" data-filter="motion" aria-pressed="false">動画</button>
+  </div><label class="search"><span aria-hidden="true">⌕</span><input id="work-search" type="search" placeholder="作品名を検索" aria-label="作品名を検索"></label></div>
+  <div class="results-meta"><span id="result-count" aria-live="polite"></span></div>
+  <section id="process-section" class="process-section" aria-labelledby="process-title"><div class="subheading"><h3 id="process-title">Timelapse<span>.</span></h3><p>イラストと制作過程</p></div><div id="process-grid" class="work-grid process-grid"></div></section>
+  <div class="work-grid" id="work-grid"></div>
+  <section class="comics-section" id="comics" aria-labelledby="comics-title">
+   <div class="subheading"><h3 id="comics-title">Comics<span>.</span></h3><a class="text-link" href="https://www.pixiv.net/users/32639874" target="_blank" rel="noopener noreferrer">Pixivで読む ↗</a></div>
+   <div id="comic-featured" class="work-grid comic-featured"></div>
+   <div id="comic-grid" class="work-grid comic-grid"></div>
+  </section>
+  <section id="post-section" class="post-section" aria-labelledby="post-title"><div class="subheading"><h3 id="post-title">制作ログ</h3></div><div id="post-list" class="post-list"></div></section>
+  <section id="archive-section" class="archive-section" aria-labelledby="archive-title"><div class="subheading"><h3 id="archive-title">Archive<span>.</span></h3></div><div id="archive-grid" class="work-grid"></div><div id="archive-posts" class="post-list"></div></section>
+  <div id="empty-state" class="empty-state" hidden><p>該当する作品がありません。</p><button class="button secondary" id="reset-filters">すべての作品を表示</button></div>
+ </section>
+ <section class="journal" id="journal"><div class="wrap journal-layout">
+ <div class="journal-content"><h2>Journal<span>.</span></h2><a href="https://note.com/arimakinenn/n/n9d4b007ce40d" target="_blank" rel="noopener noreferrer" class="button yellow">noteで読む</a></div>
+ <a href="https://note.com/arimakinenn/n/n9d4b007ce40d" target="_blank" rel="noopener noreferrer" class="journal-card"><img src="assets/note-cover.webp" alt="名札が並んだnoteの見出し画像"><div><span>2026.12.12 / NOTE</span><h3>2026年下半期の制作物まとめ<br>【スマブラアドカレ】</h3><span>Photo by ほろ</span></div></a>
+ </div></section>
+ <section class="about wrap" id="about"><div class="about-title"><h2>Hi, I'm Aomi<span>.</span></h2></div><div class="about-layout"><div class="profile"><img src="assets/avatar.webp" alt="青みのプロフィールアイコン"><div><h3>青み <span>/ Aomi</span></h3><a href="https://x.com/basasi_1" target="_blank" rel="noopener noreferrer">@basasi_1</a><br><a class="profile-follow" href="https://x.com/basasi_1" target="_blank" rel="noopener noreferrer">Xでフォロー ↗</a></div></div><div class="about-text"><p>デザイン・3DCG・イラスト・Web制作。ゲームコミュニティを中心に活動しています。</p><div class="skills"><span>Blender</span><span>Unity</span><span>Illustrator</span><span>Photoshop</span><span>CLIP STUDIO PAINT</span><span>Figma</span><span>WordPress</span><span>HTML / CSS / JS</span></div><p class="credential">ウェブデザイン技能士（2025年取得）</p><div class="about-links"><a href="https://www.pixiv.net/users/32639874" target="_blank" rel="noopener noreferrer">Pixiv</a><a href="https://mcaomingosu.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH</a><a href="https://note.com/arimakinenn" target="_blank" rel="noopener noreferrer">note</a></div></div></div></section>
+ <section class="pkta-intro wrap" id="pkta" aria-labelledby="pkta-title">
+  <img class="pkta-intro-photo" src="assets/pkta-booth.webp" alt="PKTAのイベント出展ブース" loading="lazy">
+  <div class="pkta-intro-text">
+   <h2 id="pkta-title">PKTA<span>.</span></h2>
+   <p>青み・ほろが運営するMOTHER2ファンの非営利サークル。スマブラ大会に出展し、ご提供いただいたイラストをもとに、自分だけの記念ステッカーをその場でデザイン・制作しています。</p>
+   <a href="https://aomingosu.github.io/PKTAbooth/index.html" class="text-link" target="_blank" rel="noopener noreferrer">PKTA公式サイト ↗</a>
+  </div>
+ </section>
+ <section class="price wrap" id="price" aria-labelledby="price-title">
+  <div class="price-heading"><h2 id="price-title">Price<span>.</span></h2><p>制作料金はご相談ください。</p></div>
+ </section>
+ <section class="follow-banner wrap" aria-label="Xで最新の作品をチェック"><img src="assets/avatar.webp" alt=""><div><strong>最新の作品は X で。</strong><span>@basasi_1</span></div><a class="button primary" href="https://x.com/basasi_1" target="_blank" rel="noopener noreferrer">Xでフォロー ↗</a></section>
+ <section class="contact wrap" id="contact"><div><h2>Contact<span>.</span></h2></div><a href="https://docs.google.com/forms/d/e/1FAIpQLSfG0Xm166c3pr-8H5VirQeLBXC3jB1CjieEtcC1EAo_GRSsxQ/viewform" class="button primary" target="_blank" rel="noopener noreferrer">お問い合わせフォーム</a></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-top"><a class="wordmark" href="#top">Aom<span>(i)</span><span class="wordmark-tail"> log</span></a><div><a href="https://x.com/basasi_1" target="_blank" rel="noopener noreferrer">Xでフォロー ↗</a><a href="https://mcaomingosu.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH</a><a href="https://note.com/arimakinenn" target="_blank" rel="noopener noreferrer">note</a><a href="https://www.pixiv.net/users/32639874" target="_blank" rel="noopener noreferrer">Pixiv</a></div></div><div class="footer-bottom"><p>掲載作品の無断転載・無断使用はご遠慮ください。</p><p>© Aomi</p></div></div></footer>
+<dialog id="work-dialog" class="work-dialog" aria-labelledby="detail-title"><div class="dialog-wrap"><button class="dialog-close" aria-label="作品詳細を閉じる">×</button><div id="detail-content"></div></div></dialog>
+<noscript><p style="padding:1rem">作品ギャラリーはJavaScriptを有効にしてご覧ください。</p></noscript>
 </body>
 </html>
