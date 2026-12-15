@@ -175,7 +175,8 @@ const WORKS = [
     "description": "3D背景と共同制作イラストを用いた名札・ポスター。",
     "links": [],
     "fit": "contain",
-    "thumbnail": "nenbu-poster-thumbnail.webp"
+    "thumbnail": "nenbu-poster-thumbnail.webp",
+    "leadImage": "nenbu-poster-thumbnail.webp"
   },
   {
     "id": "roy",

@@ -46,6 +46,11 @@ function openWork(id,trigger){
  const title=node('h2','detail-title',w.title);title.id='detail-title';const date=w.date||(w.year!=='ARCHIVE'?w.year:'');const dates=date?' / '+date:'';
  target.append(node('p','detail-meta',meta(w)+dates),title);
  if(w.likes)target.append(node('p','detail-likes','♥ Xで '+w.likes+' いいね'));
+ if(w.leadImage){
+  const lead=node('div','detail-lead');const poster=mediaImage(w.leadImage,w,0);
+  const img=poster.querySelector('img');img.alt=w.title+' — ポスター';img.loading='eager';
+  lead.append(poster);target.append(lead);
+ }
  const imgs=w.images||[];
  if(w.video&&imgs.length){
   const pair=node('div','media-pair'),im=node('figure','detail-still');im.append(mediaImage(imgs[0],w,0),node('figcaption','media-label',w.process?'ILLUSTRATION / 完成イラスト':'STILL / 完成画像'));
