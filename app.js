@@ -76,13 +76,15 @@ mobile.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mobile.h
 render();
 
 
-/* KV: layered pointer parallax. CSS handles the entrance; touch and reduced-motion keep still. */
+/* KV: continuous decorative motion with an accessible pause toggle and desktop parallax. */
 (function initHeroMotion(){
  const visual=document.querySelector('.hero-visual.kuryu-kv');
  if(!visual||typeof window.matchMedia!=='function')return;
+ const hero=visual.closest('.hero');
+ const toggle=hero?.querySelector('.kv-motion-toggle');
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  const fine=window.matchMedia('(hover: hover) and (pointer: fine)');
- let frame=0,x=0,y=0;
+ let frame=0,x=0,y=0,paused=false;
  function paint(){
   frame=0;
   visual.style.setProperty('--kv-x',(x*4).toFixed(2)+'px');
@@ -95,8 +97,21 @@ render();
   if(frame)cancelAnimationFrame(frame);
   x=0;y=0;paint();
  }
+ function applyMotion(){
+  const inactive=paused||reduced.matches;
+  if(hero)hero.classList.toggle('kv-motion-paused',inactive);
+  if(toggle){
+   toggle.hidden=reduced.matches;
+   const label=paused?'KVアニメーションを再開':'KVアニメーションを停止';
+   toggle.setAttribute('aria-label',label);toggle.title=label;
+   toggle.classList.toggle('is-paused',paused);
+  }
+  if(inactive)reset();
+ }
+ if(toggle)toggle.addEventListener('click',()=>{paused=!paused;applyMotion()});
+ applyMotion();
  visual.addEventListener('pointermove',event=>{
-  if(reduced.matches||!fine.matches||event.pointerType!=='mouse')return;
+  if(paused||reduced.matches||!fine.matches||event.pointerType!=='mouse')return;
   const box=visual.getBoundingClientRect();
   if(!box.width||!box.height)return;
   x=Math.max(-1,Math.min(1,(event.clientX-box.left)/box.width*2-1));
@@ -106,6 +121,6 @@ render();
  visual.addEventListener('pointerleave',reset,{passive:true});
  visual.addEventListener('pointercancel',reset,{passive:true});
  window.addEventListener('blur',reset);
- if(reduced.addEventListener)reduced.addEventListener('change',reset);
+ if(reduced.addEventListener)reduced.addEventListener('change',applyMotion);
  if(fine.addEventListener)fine.addEventListener('change',reset);
 })();
