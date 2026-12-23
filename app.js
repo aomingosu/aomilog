@@ -76,76 +76,133 @@ mobile.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mobile.h
 render();
 
 
-/* KV: horizontal loop, manual slide navigation and subtle pointer parallax. */
+/* KV: constant right-to-left marquee with direct mouse/touch dragging. */
 (function initHeroCarousel(){
  const visual=document.querySelector('.kv-carousel');
  if(!visual||typeof window.matchMedia!=='function')return;
  const track=visual.querySelector('.kv-track'),viewport=visual.querySelector('.kv-viewport'),dotGroup=visual.querySelector('.kv-dots');
  if(!track||!viewport||!dotGroup)return;
- const slides=Array.from(track.children),dots=Array.from(dotGroup.querySelectorAll('.kv-dot')),count=slides.length;
+ const originals=Array.from(track.children),dots=Array.from(dotGroup.querySelectorAll('.kv-dot')),count=originals.length;
  if(count<2||dots.length!==count)return;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  const fine=window.matchMedia('(hover: hover) and (pointer: fine)');
- const clone=slides[0].cloneNode(true);clone.classList.remove('is-active');clone.setAttribute('aria-hidden','true');clone.inert=true;track.append(clone);
- visual.classList.add('kv-ready');dotGroup.hidden=false;
- let active=0,position=0,moving=false,hovered=false,onScreen=true,timer=0,finishTimer=0,frame=0,x=0,y=0;
- const dwell=4600,transitionMs=780;
- function clearAuto(){if(timer)clearTimeout(timer);timer=0}
- function canAuto(){return !reduced.matches&&!hovered&&onScreen&&!document.hidden&&!dialog.open&&!visual.contains(document.activeElement)}
- function schedule(){clearAuto();if(!moving&&canAuto())timer=setTimeout(()=>{timer=0;if(canAuto())go(active===count-1?count:active+1)},dwell)}
- function setActive(i){
-  active=i;
-  slides.forEach((slide,j)=>{const selected=i===j;slide.classList.toggle('is-active',selected);slide.inert=!selected;slide.setAttribute('aria-hidden',String(!selected))});
-  dots.forEach((dot,j)=>{dot.classList.toggle('is-active',i===j);if(i===j)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current')});
+ // Three sets permit free movement across either end without an empty strip or jump.
+ const before=originals.map(el=>el.cloneNode(true)),after=originals.map(el=>el.cloneNode(true));
+ track.prepend(...before);track.append(...after);
+ const cards=Array.from(track.children);
+ const controls=cards.map(card=>Array.from(card.querySelectorAll('button[data-work]')));
+ cards.forEach(card=>{card.inert=false;card.querySelectorAll('img').forEach(img=>img.draggable=false)});
+ visual.classList.add('kv-ready','kv-continuous');dotGroup.hidden=false;
+ let offset=0,period=0,step=0,cardWidth=0,viewWidth=0,activePhysical=-1,activeLogical=-1;
+ let animationFrame=0,lastTime=0,onScreen=true,drag=null,tween=null,suppressClickUntil=0;
+ let parallaxFrame=0,px=0,py=0;
+ const mod=(a,b)=>((a%b)+b)%b;
+ const norm=n=>period?period+mod(n-period,period):0;
+ function updateActive(){
+  if(!step)return;
+  const physical=Math.max(0,Math.min(cards.length-1,Math.round((offset+(viewWidth-cardWidth)/2)/step)));
+  if(physical===activePhysical)return;
+  activePhysical=physical;activeLogical=mod(physical,count);
+  cards.forEach((card,i)=>{
+   const active=i===physical;card.classList.toggle('is-active',active);card.setAttribute('aria-hidden',String(!active));
+   controls[i].forEach(b=>b.tabIndex=active?0:-1);
+  });
+  dots.forEach((dot,i)=>{const active=i===activeLogical;dot.classList.toggle('is-active',active);if(active)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current')});
  }
- function jump(i){track.classList.add('kv-no-transition');track.style.setProperty('--kv-index',String(i));track.getBoundingClientRect();track.classList.remove('kv-no-transition');position=i}
- function finish(){
-  if(!moving)return;
-  clearTimeout(finishTimer);finishTimer=0;moving=false;
-  if(position===count)jump(0);
-  schedule();
+ function draw(){
+  if(!period)return;
+  offset=norm(offset);track.style.setProperty('--kv-offset',(-offset).toFixed(3)+'px');updateActive();
  }
- function go(target){
-  if(moving||!Number.isInteger(target)||target<0||target>count)return;
-  const next=target%count;
-  if(next===active)return;
-  clearAuto();setActive(next);
-  if(reduced.matches){jump(next);schedule();return}
-  position=target;moving=true;track.style.setProperty('--kv-index',String(position));
-  finishTimer=setTimeout(finish,transitionMs+100);
+ function measure(){
+  // Read a full cycle in pixels instead of rounding each card; this keeps the seam exact.
+  const a=before[0].getBoundingClientRect(),b=originals[0].getBoundingClientRect(),width=b.width;
+  const nextPeriod=b.left-a.left;
+  if(nextPeriod<=0||width<=0)return;
+  const phase=period?mod(offset-period,period)/period:0;
+  period=nextPeriod;step=period/count;cardWidth=width;viewWidth=track.getBoundingClientRect().width;
+  offset=period+phase*period;tween=null;
+  if(drag){drag.startOffset=offset;drag.startX=drag.lastX}
+  activePhysical=-1;draw();wake();
  }
- track.addEventListener('transitionend',e=>{if(e.target===track&&e.propertyName==='transform')finish()});
+ function keyboardFocus(){const el=document.activeElement;return !!el&&visual.contains(el)&&el.matches(':focus-visible')}
+ function canAuto(){return period>0&&!reduced.matches&&!drag&&onScreen&&!document.hidden&&!dialog.open&&!keyboardFocus()}
+ function sleep(){if(animationFrame)cancelAnimationFrame(animationFrame);animationFrame=0;lastTime=0}
+ function wake(){if(!animationFrame&&(tween||canAuto())){lastTime=0;animationFrame=requestAnimationFrame(tick)}}
+ function tick(now){
+  animationFrame=0;
+  if(tween){
+   if(tween.start===null)tween.start=now;
+   const t=Math.min(1,(now-tween.start)/tween.duration),e=1-Math.pow(1-t,3);
+   offset=tween.from+tween.delta*e;draw();
+   if(t===1){tween=null;lastTime=now}
+  }else if(canAuto()){
+   if(lastTime){const seconds=Math.max(0,Math.min((now-lastTime)/1000,.06));const speed=Math.max(20,Math.min(42,step*.073));offset+=speed*seconds;draw()}
+   lastTime=now;
+  }
+  if(tween||canAuto())animationFrame=requestAnimationFrame(tick);else lastTime=0;
+ }
+ function go(index){
+  if(!period||!Number.isInteger(index)||index<0||index>=count||drag)return;
+  tween=null;sleep();
+  const target=period+index*step,delta=mod(target-offset+period/2,period)-period/2;
+  if(reduced.matches||Math.abs(delta)<1){offset=target;draw();wake();return}
+  tween={from:offset,delta,start:null,duration:Math.min(850,Math.max(380,Math.abs(delta)*.7))};wake();
+ }
  dots.forEach((dot,i)=>dot.addEventListener('click',()=>go(i)));
- visual.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;clearAuto()}},{passive:true});
- visual.addEventListener('pointerleave',()=>{hovered=false;reset();schedule()},{passive:true});
- visual.addEventListener('focusin',clearAuto);visual.addEventListener('focusout',()=>setTimeout(schedule,0));
- document.addEventListener('visibilitychange',schedule);
- dialog.addEventListener('close',()=>setTimeout(schedule,0));
- dialog.addEventListener('click',clearAuto);
- if(typeof IntersectionObserver==='function'){
-  const observer=new IntersectionObserver(entries=>{onScreen=entries.some(e=>e.isIntersecting);schedule()},{threshold:.12});observer.observe(visual);
+ // Pointer down freezes at the exact current position; only a genuine drag suppresses the click.
+ viewport.addEventListener('pointerdown',e=>{
+  if(drag||e.isPrimary===false||(e.pointerType==='mouse'&&e.button!==0)||!period)return;
+  tween=null;sleep();drag={id:e.pointerId,type:e.pointerType,startX:e.clientX,lastX:e.clientX,startY:e.clientY,startOffset:offset,moved:false};
+ },{passive:true});
+ function moveDrag(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  drag.lastX=e.clientX;const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
+  if(!drag.moved){
+   if(drag.type==='touch'&&Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)*1.35){endDrag(e,true);return}
+   if(Math.abs(dx)<5||(drag.type==='touch'&&Math.abs(dx)<Math.abs(dy)))return;
+   drag.moved=true;visual.classList.add('kv-dragging');
+   try{viewport.setPointerCapture(e.pointerId)}catch(_){}
+  }
+  offset=drag.startOffset-dx;draw();
+  if(e.cancelable)e.preventDefault();
  }
- // Touch swipe: the vertical page scroll remains native.
- let touch=null,suppressClickUntil=0;
- viewport.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')touch={id:e.pointerId,x:e.clientX,y:e.clientY}},{passive:true});
- viewport.addEventListener('pointerup',e=>{
-  if(!touch||touch.id!==e.pointerId)return;
-  const dx=e.clientX-touch.x,dy=e.clientY-touch.y;touch=null;
-  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){suppressClickUntil=Date.now()+400;go(dx<0?(active===count-1?count:active+1):(active+count-1)%count)}
- },{passive:true});
- viewport.addEventListener('pointercancel',()=>{touch=null},{passive:true});
- viewport.addEventListener('click',e=>{if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation()}},true);
- function paint(){frame=0;visual.style.setProperty('--kv-x',(x*4).toFixed(2)+'px');visual.style.setProperty('--kv-y',(y*4).toFixed(2)+'px');visual.style.setProperty('--kv-inset-x',(-x*7).toFixed(2)+'px');visual.style.setProperty('--kv-inset-y',(-y*7).toFixed(2)+'px');visual.style.setProperty('--kv-star-angle',(x*9).toFixed(2)+'deg')}
- function reset(){if(frame)cancelAnimationFrame(frame);x=0;y=0;paint()}
+ function endDrag(e,cancelled=false){
+  if(!drag||(e&&e.pointerId!==undefined&&e.pointerId!==drag.id))return;
+  const old=drag;drag=null;visual.classList.remove('kv-dragging');
+  if(old.moved)suppressClickUntil=performance.now()+450;
+  try{if(viewport.hasPointerCapture(old.id))viewport.releasePointerCapture(old.id)}catch(_){}
+  lastTime=0;wake();
+ }
+ window.addEventListener('pointermove',moveDrag,{passive:false});
+ window.addEventListener('pointerup',endDrag,{passive:true});
+ window.addEventListener('pointercancel',e=>endDrag(e,true),{passive:true});
+ viewport.addEventListener('lostpointercapture',e=>endDrag(e,true),{passive:true});
+ viewport.addEventListener('dragstart',e=>e.preventDefault());
+ viewport.addEventListener('click',e=>{
+  if(e.detail!==0&&performance.now()<suppressClickUntil){suppressClickUntil=0;e.preventDefault();e.stopImmediatePropagation()}
+ },true);
+ // Keyboard focus and reduced-motion preferences keep the focused artwork steady.
+ visual.addEventListener('focusin',()=>{if(keyboardFocus()&&!tween)sleep()});
+ visual.addEventListener('focusout',()=>setTimeout(wake,0));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){tween=null;sleep()}else wake()});
+ dialog.addEventListener('close',()=>setTimeout(wake,0));
+ if(typeof IntersectionObserver==='function'){
+  const observer=new IntersectionObserver(entries=>{onScreen=entries.some(e=>e.isIntersecting);if(!onScreen){tween=null;sleep()}else wake()},{threshold:.02});observer.observe(visual);
+ }
+ if(typeof ResizeObserver==='function')new ResizeObserver(measure).observe(viewport);else window.addEventListener('resize',measure);
+ // Preserve the earlier small interactive depth effect; the strip itself never pauses on hover.
+ function paint(){parallaxFrame=0;visual.style.setProperty('--kv-x',(px*4).toFixed(2)+'px');visual.style.setProperty('--kv-y',(py*4).toFixed(2)+'px');visual.style.setProperty('--kv-inset-x',(-px*7).toFixed(2)+'px');visual.style.setProperty('--kv-inset-y',(-py*7).toFixed(2)+'px');visual.style.setProperty('--kv-star-angle',(px*9).toFixed(2)+'deg')}
+ function reset(){if(parallaxFrame)cancelAnimationFrame(parallaxFrame);px=0;py=0;paint()}
  visual.addEventListener('pointermove',e=>{
-  if(reduced.matches||!fine.matches||e.pointerType!=='mouse')return;
+  if(drag||reduced.matches||!fine.matches||e.pointerType!=='mouse')return;
   const b=visual.getBoundingClientRect();if(!b.width||!b.height)return;
-  x=Math.max(-1,Math.min(1,(e.clientX-b.left)/b.width*2-1));y=Math.max(-1,Math.min(1,(e.clientY-b.top)/b.height*2-1));if(!frame)frame=requestAnimationFrame(paint);
+  px=Math.max(-1,Math.min(1,(e.clientX-b.left)/b.width*2-1));py=Math.max(-1,Math.min(1,(e.clientY-b.top)/b.height*2-1));if(!parallaxFrame)parallaxFrame=requestAnimationFrame(paint);
  },{passive:true});
- visual.addEventListener('pointercancel',reset,{passive:true});window.addEventListener('blur',reset);
- if(reduced.addEventListener)reduced.addEventListener('change',()=>{reset();if(moving){jump(active);finish()}schedule()});
- if(fine.addEventListener)fine.addEventListener('change',()=>{hovered=false;reset();schedule()});
- setActive(0);schedule();
+ visual.addEventListener('pointerleave',reset,{passive:true});
+ visual.addEventListener('pointercancel',reset,{passive:true});window.addEventListener('blur',()=>{endDrag();reset()});
+ if(reduced.addEventListener)reduced.addEventListener('change',()=>{reset();tween=null;sleep();if(reduced.matches&&activeLogical>=0&&period){offset=period+activeLogical*step;draw()}else wake()});
+ if(fine.addEventListener)fine.addEventListener('change',reset);
+ measure();wake();
 })();
 
 /* Reveal items as they approach the viewport; filtered/added cards get the same treatment. */

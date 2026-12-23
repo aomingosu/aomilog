@@ -289,3 +289,22 @@ a.wordmark>.wordmark-text>.wordmark-accent{color:var(--blue)}
  .hero-copy .mini-square,.discipline-inner .strip-star,.scroll-reveal,.work-dialog[open] .dialog-wrap,.work-dialog[open]::backdrop{animation:none!important}
  .scroll-reveal{opacity:1!important;translate:none!important}
 }
+
+
+/* v12 — continuously travelling artwork rail, direct drag in either direction */
+.kv-ready.kv-continuous .kv-track{width:100%;gap:20px;transform:translate3d(var(--kv-offset,0px),0,0);transition:none!important;will-change:transform}
+.kv-ready.kv-continuous .kv-slide{flex:0 0 92%;width:92%;min-width:0}
+/* Off-centre artworks remain clickable even though only the centre artwork is a tab stop. */
+.kv-ready.kv-continuous .kv-slide[aria-hidden="true"]{pointer-events:auto}
+.kv-continuous .kv-viewport,.kv-continuous .kv-viewport button{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.kv-continuous .kv-viewport img{user-select:none;-webkit-user-drag:none}
+.kv-continuous.kv-dragging .kv-viewport,.kv-continuous.kv-dragging .kv-viewport *{cursor:grabbing!important}
+.kv-continuous.kv-dragging .hero-photo,.kv-continuous.kv-dragging .hero-inset{transition:none!important}
+@media(max-width:760px){.kv-ready.kv-continuous .kv-track{gap:16px}}
+@media(prefers-reduced-motion:reduce){.kv-ready.kv-continuous .kv-track{transition:none!important;will-change:auto}}
+
+
+/* v13 — transparent two-frame walking pixel logo (only the header mark) */
+.header .wordmark .brand-avatar-wrap{display:block;flex:none;margin-right:8px;line-height:0}
+.header .wordmark .brand-avatar{display:block;width:42px;height:42px;max-width:none;object-fit:contain;margin:0;border-radius:0;image-rendering:pixelated;background:transparent}
+@media(max-width:1050px){.header .wordmark .brand-avatar{width:36px;height:36px}.header .wordmark .brand-avatar-wrap{margin-right:6px}}
