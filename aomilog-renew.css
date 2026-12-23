@@ -223,26 +223,69 @@ a.wordmark>.wordmark-text>.wordmark-accent{color:var(--blue)}
 }
 
 
-/* v10 — continuous, low-amplitude KV motion (with pause/reduced-motion support) */
-.kv-motion-toggle{flex:none;display:inline-grid;place-items:center;width:35px;height:35px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--muted);padding:0;transition:color .2s,border-color .2s,background .2s;cursor:pointer}
-.kv-motion-toggle[hidden]{display:none!important}
-.kv-motion-toggle:hover{color:var(--blue);border-color:var(--blue);background:#e9efff}
-.kv-motion-icon{position:relative;display:block;width:12px;height:13px}
-.kv-motion-icon::before,.kv-motion-icon::after{content:"";position:absolute;top:0;width:3px;height:13px;border-radius:1px;background:currentColor}
-.kv-motion-icon::before{left:1px}.kv-motion-icon::after{right:1px}
-.kv-motion-toggle.is-paused .kv-motion-icon::before{left:2px;top:0;width:0;height:0;border-radius:0;background:transparent;border-top:6.5px solid transparent;border-bottom:6.5px solid transparent;border-left:10px solid currentColor}
-.kv-motion-toggle.is-paused .kv-motion-icon::after{display:none}
+
+/* v11 — motion throughout the portfolio */
+.kv-carousel{--kv-index:0}
+.kv-viewport{overflow:hidden;margin:-12px -12px 0 -12px;padding:12px 12px 10px;touch-action:pan-y}
+.kv-track{position:relative;min-width:0}
+.kv-slide{position:relative;min-width:0}
+.kv-slide:not(:first-child){display:none}
+.kv-ready .kv-track{display:flex;align-items:stretch;transform:translate3d(calc(var(--kv-index,0) * -100%),0,0);transition:transform .78s cubic-bezier(.76,0,.24,1)}
+.kv-ready .kv-track.kv-no-transition{transition:none!important}
+.kv-ready .kv-slide{display:block;flex:0 0 100%;width:100%}
+.kv-slide[aria-hidden="true"]{pointer-events:none}
+.kv-carousel .hero-photo{width:100%;aspect-ratio:1.657;overflow:hidden;isolation:isolate}
+.kv-carousel .hero-photo img{display:block;width:100%;height:100%;object-fit:contain}
+.kv-slide--ness .hero-photo{background:#fff}
+.kv-slide--miniature .hero-photo{background:#34322d}
+.kv-slide--nenbu .hero-photo{background:#15253d}
+.kv-slide--byleth .hero-photo{background:#e5d8f8}
+.kv-slide--tea .hero-photo{background:#f0e7ef}
+.kv-carousel .hero-feature-meta{min-height:108px;padding-bottom:0;max-width:56%}
+.kv-carousel .kv-slide:not(.has-inset) .hero-feature-meta{max-width:100%}
+.kv-carousel .hero-feature-meta>div{min-width:0}
+.kv-carousel .hero-feature-meta strong{overflow-wrap:anywhere}
+.kv-carousel .hero-inset{bottom:6px}
+.kv-carousel .kv-slide--nenbu .hero-inset{width:25%;aspect-ratio:1052/1488}
+.kv-carousel .kv-slide--nenbu .hero-inset img{object-fit:contain}
+.kv-dots{display:flex;align-items:center;gap:4px;justify-content:center;margin:-1px 0 0;padding:0 0 1px}
+.kv-dots[hidden]{display:none!important}
+.kv-dot{width:34px;height:24px;padding:0;display:inline-grid;place-items:center;border:0;background:transparent;color:var(--blue);cursor:pointer}
+.kv-dot::before{content:"";display:block;max-width:100%;width:7px;height:7px;border-radius:8px;background:#c5cbd3;transition:width .35s,background .25s}
+.kv-dot.is-active::before{width:27px;background:var(--blue)}
+.kv-dot:hover::before{background:var(--blue)}
+.kv-dot:focus-visible{outline-offset:1px}
+.kv-carousel .sparkle{z-index:3}
 @media(prefers-reduced-motion:no-preference){
+ .kv-ready .kv-track{will-change:transform}
  .kuryu-kv .hero-inset{animation:kv-inset-in 1.2s .43s cubic-bezier(.16,1,.3,1) backwards,kv-inset-float 5.8s 1.63s ease-in-out infinite}
  .kuryu-kv .sparkle{animation:kv-star-in 1.7s .48s cubic-bezier(.2,.75,.35,1) backwards,kv-star-sway 4.7s 2.18s ease-in-out infinite}
  .hero-copy .mini-square{animation:kv-marker-spin 10s linear infinite}
- /* The entrance finishes; only repeating movement pauses. */
- .hero.kv-motion-paused .kuryu-kv .hero-inset,.hero.kv-motion-paused .kuryu-kv .sparkle{animation-play-state:running,paused}
- .hero.kv-motion-paused .mini-square{animation-play-state:paused}
- /* Keep the interactive photo steady while being selected. */
  .kuryu-kv .hero-inset:hover,.kuryu-kv .hero-inset:focus-visible{animation-play-state:running,paused}
+ .discipline-inner .strip-star{display:inline-block;animation:kv-marker-spin 9s linear infinite}
+ .discipline-inner .strip-star:nth-of-type(4n){animation-direction:reverse;animation-delay:-3s}
+ .scroll-reveal:not(.is-revealed){opacity:0;translate:0 22px}
+ .scroll-reveal.is-revealed{animation:site-reveal-in .7s var(--reveal-delay,0ms) cubic-bezier(.18,.75,.25,1) backwards}
+ .scroll-reveal:focus-within{opacity:1;translate:0 0;animation:none!important}
+ .work-dialog[open] .dialog-wrap{animation:dialog-reveal .28s cubic-bezier(.2,.75,.25,1) both}
+ .work-dialog[open]::backdrop{animation:backdrop-reveal .25s ease-out both}
+ .work-card .work-image{transition:transform .3s cubic-bezier(.2,.75,.25,1)}
+ @media(hover:hover) and (pointer:fine){.work-card:hover .work-image{transform:translateY(-4px)}.follow-banner .button:hover,.contact .button:hover{transform:translateY(-3px)}}
 }
 @keyframes kv-inset-float{0%,100%{translate:0 0;rotate:0deg}35%{translate:0 -10px;rotate:-1deg}72%{translate:0 3px;rotate:1deg}}
 @keyframes kv-star-sway{0%,100%{rotate:0deg;translate:0 0;scale:1}33%{rotate:12deg;translate:0 -4px;scale:1.08}68%{rotate:-9deg;translate:0 2px;scale:.97}}
 @keyframes kv-marker-spin{from{rotate:0deg}to{rotate:360deg}}
-@media(prefers-reduced-motion:reduce){.kv-motion-toggle{display:none!important}.hero-copy .mini-square{animation:none!important}}
+@keyframes site-reveal-in{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+@keyframes dialog-reveal{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes backdrop-reveal{from{opacity:0}to{opacity:1}}
+@media(max-width:760px){
+ .kv-carousel .hero-feature-meta{max-width:55%;min-height:100px}
+ .kv-carousel .hero-inset{bottom:2px}
+ .kv-carousel .kv-slide--nenbu .hero-inset{width:24%}
+ .kv-dot{width:30px;height:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ .kv-ready .kv-track{transition:none!important}
+ .hero-copy .mini-square,.discipline-inner .strip-star,.scroll-reveal,.work-dialog[open] .dialog-wrap,.work-dialog[open]::backdrop{animation:none!important}
+ .scroll-reveal{opacity:1!important;translate:none!important}
+}

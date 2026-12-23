@@ -33,9 +33,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Lilita+One&amp;family=Zen+Maru+Gothic:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="aomilog-renew.css?v=10">
-<script src="works.js?v=10" defer></script>
-<script src="app.js?v=10" defer></script>
+<link rel="stylesheet" href="aomilog-renew.css?v=11">
+<script src="works.js?v=11" defer></script>
+<script src="app.js?v=11" defer></script>
 </head>
 <body>
 <header class="header" id="top">
@@ -55,12 +55,42 @@
    <p class="eyebrow"><span class="mini-square"></span> AOMI / PORTFOLIO</p>
    <h1 id="hero-title">好きなものを、<br><em>かたちに。</em></h1>
    <p class="hero-description">ゲームとものづくりが好きなデザイナー。</p>
-   <div class="hero-links"><a class="button primary" href="#works">作品を見る</a><a class="text-link" href="https://x.com/basasi_1" target="_blank" rel="noopener noreferrer">Xでフォロー ↗</a><button type="button" class="kv-motion-toggle" aria-label="KVアニメーションを停止" title="KVアニメーションを停止" hidden><span class="kv-motion-icon" aria-hidden="true"></span></button></div>
+   <div class="hero-links"><a class="button primary" href="#works">作品を見る</a><a class="text-link" href="https://x.com/basasi_1" target="_blank" rel="noopener noreferrer">Xでフォロー ↗</a></div>
   </div>
-  <div class="hero-visual kuryu-kv">
-   <button type="button" class="hero-photo" data-work="kuryu" aria-label="九龍 #19の名札デザインを見る"><img src="assets/kuryu-design.webp" alt="九龍 #19の名札デザイン"></button>
-   <button class="hero-inset" type="button" data-work="kuryu" aria-label="九龍の名札の写真と制作詳細"><img src="assets/kuryu-photo.webp" alt="印刷された九龍 #19の名札"></button>
-   <div class="hero-feature-meta"><div><strong>九龍 #19</strong><span>GRAPHIC DESIGN / 3DCG</span><span class="feature-scope">フレーム作成：九龍様<br>フレーム内デザイン：青み</span><span class="feature-credit">Photo by ほろ</span></div></div>
+  <div class="hero-visual kuryu-kv kv-carousel" role="region" aria-roledescription="カルーセル" aria-label="作品スライドショー">
+   <div class="kv-viewport">
+    <div class="kv-track" aria-live="off">
+    <div class="kv-slide kv-slide--kuryu is-active has-inset" role="group" aria-roledescription="スライド" aria-label="1 / 6：九龍 #19">
+     <button type="button" class="hero-photo" data-work="kuryu" aria-label="九龍 #19の詳細を見る"><img src="assets/kuryu-design.webp" alt="九龍 #19の名札デザイン" decoding="async" fetchpriority="high"></button>
+     <button type="button" class="hero-inset" data-work="kuryu" aria-label="九龍 #19の制作詳細を見る"><img src="assets/kuryu-photo.webp" alt="印刷された九龍 #19の名札" decoding="async"></button>
+     <div class="hero-feature-meta"><div><strong>九龍 #19</strong><span>GRAPHIC DESIGN / 3DCG</span><span class="feature-scope">フレーム作成：九龍様<br>フレーム内デザイン：青み</span><span class="feature-credit">Photo by ほろ</span></div></div>
+    </div>
+    <div class="kv-slide kv-slide--ness" role="group" aria-roledescription="スライド" aria-label="2 / 6：篝火 #15 ネス" aria-hidden="true" inert>
+     <button type="button" class="hero-photo" data-work="ness" aria-label="篝火 #15 ネスの詳細を見る"><img src="assets/ness.webp" alt="篝火 #15 ネス" decoding="async" loading="eager" fetchpriority="low"></button>
+     <div class="hero-feature-meta"><div><strong>篝火 #15 ネス</strong><span>ILLUSTRATION / TIMELAPSE</span></div></div>
+    </div>
+    <div class="kv-slide kv-slide--miniature has-inset" role="group" aria-roledescription="スライド" aria-label="3 / 6：ミニチュアの箱庭" aria-hidden="true" inert>
+     <button type="button" class="hero-photo" data-work="miniature" aria-label="ミニチュアの箱庭の詳細を見る"><img src="assets/miniature.webp" alt="ミニチュアの箱庭" decoding="async" loading="eager" fetchpriority="low"></button>
+     <button type="button" class="hero-inset" data-work="miniature" aria-label="ミニチュアの箱庭の制作詳細を見る"><img src="assets/miniature-detail.webp" alt="ミニチュアの箱庭の別カット" decoding="async" loading="eager" fetchpriority="low"></button>
+     <div class="hero-feature-meta"><div><strong>ミニチュアの箱庭</strong><span>3DCG</span></div></div>
+    </div>
+    <div class="kv-slide kv-slide--nenbu has-inset" role="group" aria-roledescription="スライド" aria-label="4 / 6：念舞祭 ポスター＆名札" aria-hidden="true" inert>
+     <button type="button" class="hero-photo" data-work="nenbusai" aria-label="念舞祭 ポスター＆名札の詳細を見る"><img src="assets/nenbu-04.webp" alt="念舞祭 ポスター＆名札" decoding="async" loading="eager" fetchpriority="low"></button>
+     <button type="button" class="hero-inset" data-work="nenbusai" aria-label="念舞祭 ポスター＆名札の制作詳細を見る"><img src="assets/nenbu-poster-thumbnail.webp" alt="念舞祭ポスター" decoding="async" loading="eager" fetchpriority="low"></button>
+     <div class="hero-feature-meta"><div><strong>念舞祭 ポスター＆名札</strong><span>GRAPHIC DESIGN / 3DCG</span></div></div>
+    </div>
+    <div class="kv-slide kv-slide--byleth" role="group" aria-roledescription="スライド" aria-label="5 / 6：篝火 #15 ベレト" aria-hidden="true" inert>
+     <button type="button" class="hero-photo" data-work="byleth" aria-label="篝火 #15 ベレトの詳細を見る"><img src="assets/byleth.webp" alt="篝火 #15 ベレト" decoding="async" loading="eager" fetchpriority="low"></button>
+     <div class="hero-feature-meta"><div><strong>篝火 #15 ベレト</strong><span>ILLUSTRATION / TIMELAPSE</span></div></div>
+    </div>
+    <div class="kv-slide kv-slide--tea has-inset" role="group" aria-roledescription="スライド" aria-label="6 / 6：アフタヌーンティーセット" aria-hidden="true" inert>
+     <button type="button" class="hero-photo" data-work="tea" aria-label="アフタヌーンティーセットの詳細を見る"><img src="assets/tea-render.webp" alt="アフタヌーンティーセット" decoding="async" loading="eager" fetchpriority="low"></button>
+     <button type="button" class="hero-inset" data-work="tea" aria-label="アフタヌーンティーセットの制作詳細を見る"><img src="assets/tea-interior.webp" alt="アフタヌーンティーセットの別カット" decoding="async" loading="eager" fetchpriority="low"></button>
+     <div class="hero-feature-meta"><div><strong>アフタヌーンティーセット</strong><span>3DCG</span></div></div>
+    </div>
+    </div>
+   </div>
+   <div class="kv-dots" aria-label="表示する作品を選ぶ" hidden><button type="button" class="kv-dot is-active" data-kv-index="0" aria-label="九龍 #19を表示" aria-current="true"></button><button type="button" class="kv-dot" data-kv-index="1" aria-label="篝火 #15 ネスを表示"></button><button type="button" class="kv-dot" data-kv-index="2" aria-label="ミニチュアの箱庭を表示"></button><button type="button" class="kv-dot" data-kv-index="3" aria-label="念舞祭 ポスター＆名札を表示"></button><button type="button" class="kv-dot" data-kv-index="4" aria-label="篝火 #15 ベレトを表示"></button><button type="button" class="kv-dot" data-kv-index="5" aria-label="アフタヌーンティーセットを表示"></button></div>
    <span class="sparkle" aria-hidden="true">✱</span>
   </div>
  </section>
